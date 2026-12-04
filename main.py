@@ -67,21 +67,21 @@ def ev(b,side):
   s+=v if p in(1,2)else-v
  s+=mat*(24-n)//32
  return s if side==0 else-s
-MATE=100000;TT={};N=0;CAP=10000
+MATE=100000;TT={};N=0;CAP=13000
 class C(Exception):pass
 def srch(b,side,dep,a,be,ncp,ply):
  global N
  N+=1
  if N>=CAP:raise C
  if ncp>=40:return 0
- ms,isc=gen(b,side)
- if not ms:return-MATE+ply
- if dep<=0 and not isc:return ev(b,side)
  ao=a;k=(bytes(b),side,ncp);e=TT.get(k)
  if e and e[0]>=dep:
   if e[2]==0:return e[1]
   if e[2]==1 and e[1]>=be:return e[1]
   if e[2]==2 and e[1]<=a:return e[1]
+ ms,isc=gen(b,side)
+ if not ms:return-MATE+ply
+ if dep<=0 and not isc:return ev(b,side)
  om=None
  if e:om=e[3]
  def key(m):
