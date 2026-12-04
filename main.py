@@ -31,19 +31,16 @@ def caps(b,side,path,taken,out):
    if len(out)==n:out.append((list(path),list(taken)))
   path.pop();taken.pop();b[s]=p;b[m]=q;b[l]=0
 def gen(b,side):
- out=[]
- for s in range(32):
-  p=b[s]
-  if(side==0 and p in(1,2))or(side==1 and p in(3,4)):caps(b,side,[s],[],out)
- if out:return out,1
- q=[]
+ out=[];q=[]
  for s in range(32):
   p=b[s]
   if(side==0 and p in(1,2))or(side==1 and p in(3,4)):
+   caps(b,side,[s],[],out)
    ds=range(4)if p in(2,4)else(0,1)if p==1 else(2,3)
    for d in ds:
     t=ST[s*4+d]
     if t>=0 and not b[t]:q.append(([s,t],[]))
+ if out:return out,1
  return q,0
 def apply(b,path,taken):
  n=b[:];p=n[path[0]];n[path[0]]=0
